@@ -1,0 +1,18 @@
+services:
+  db:
+    restart: unless-stopped
+
+  backend:
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+
+  frontend:
+    restart: unless-stopped
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+        VITE_SITE_URL: ${VITE_SITE_URL}
+
